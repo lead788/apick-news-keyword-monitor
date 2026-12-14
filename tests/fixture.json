@@ -1,0 +1,43 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "에이픽"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/google_news_search": {
+      "results": [
+        {
+          "title": "예시 기사 제목",
+          "source": "예시일보",
+          "date": "2026-11-30",
+          "link": "https://news.example.com/1"
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제목": "예시 기사 제목",
+    "언론사": "예시일보"
+  },
+  "expectedRows": [
+    {
+      "입력값": "에이픽",
+      "제목": "예시 기사 제목",
+      "언론사": "예시일보",
+      "날짜": "2026-11-30",
+      "링크": "https://news.example.com/1",
+      "처리상태": "완료",
+      "변동": "신규"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/google_news_search"
+  ],
+  "expectedFirstParams": {
+    "keyword": "에이픽",
+    "page": "1"
+  }
+}

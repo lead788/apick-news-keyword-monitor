@@ -1,0 +1,79 @@
+{
+  "id": "apick-news-keyword-monitor",
+  "bin": "news-keyword-monitor",
+  "title": "구글 뉴스 키워드 모니터",
+  "description": "키워드별 최신 뉴스를 모아 언론사·제목·링크 표로 만들고 지난 실행과 비교해 새 기사만 표시합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/google_news_search",
+      "params": {
+        "keyword": "{input}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ]
+    },
+    {
+      "name": "언론사",
+      "path": [
+        "source",
+        "press"
+      ]
+    },
+    {
+      "name": "날짜",
+      "path": [
+        "date",
+        "published"
+      ]
+    },
+    {
+      "name": "링크",
+      "path": [
+        "link",
+        "url"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "results",
+      "items",
+      "news"
+    ]
+  },
+  "summary": [
+    {
+      "type": "changed",
+      "title": "새 기사"
+    }
+  ],
+  "watch": {
+    "key": [
+      "링크"
+    ],
+    "fields": [
+      "제목"
+    ],
+    "markFirstRun": true
+  }
+}
